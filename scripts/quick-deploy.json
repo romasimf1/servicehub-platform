@@ -1,0 +1,43 @@
+{
+  "name": "ServiceHub Quick Deploy",
+  "version": "1.0.0",
+  "description": "Конфигурация для быстрого деплоя ServiceHub на GitHub",
+  "scripts": {
+    "setup-github": "powershell -ExecutionPolicy Bypass -File scripts/setup-github.ps1",
+    "setup-github-auth": "powershell -ExecutionPolicy Bypass -File scripts/setup-github.ps1 -SkipAuth",
+    "git-status": "powershell -ExecutionPolicy Bypass -File scripts/git-commands.ps1 -Command 'Get-GitStatus'",
+    "git-commit": "powershell -ExecutionPolicy Bypass -File scripts/git-commands.ps1 -Command 'New-QuickCommit'",
+    "git-push": "powershell -ExecutionPolicy Bypass -File scripts/git-commands.ps1 -Command 'Push-ToGitHub'",
+    "deploy": "npm run setup-github && npm run git-push"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/svetalitusa/servicehub-platform.git"
+  },
+  "keywords": [
+    "servicehub",
+    "marketplace",
+    "nextjs",
+    "typescript",
+    "tailwind"
+  ],
+  "author": "ServiceHub Team",
+  "license": "MIT",
+  "github": {
+    "username": "svetalitusa",
+    "repository": "servicehub-platform",
+    "description": "ServiceHub - Service marketplace platform connecting customers with service providers",
+    "visibility": "public"
+  },
+  "deployment": {
+    "platform": "vercel",
+    "database": "neon",
+    "storage": "cloudinary",
+    "monitoring": "sentry"
+  },
+  "timestamps": {
+    "created": "2024-01-15",
+    "updated": "2025-09-26",
+    "lastDeploy": null
+  }
+}
